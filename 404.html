@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>404</title>
+<body style="background:#000;color:#fff;font:15px monospace;white-space:pre-wrap;padding:12px">404 · здесь темно.
+<script>
+const $=id=>document.getElementById(id),U=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dec(pw,[s,iv,ct]){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:U(s),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:U(iv)},a,U(ct))))}
+
+dec(location.pathname.replace(/\/+$/,'').split('/').pop().toLowerCase(),["I8t0vCrer0kfQjbKUMmegQ==", "lhsT89MWaaD8WAO7", "G6YSNjMV3JSFBlmsF51YvS4AapAfpySCpa/N7io5HDKZICkGRFwkq6vltNflamrM3RvBk2MfMbvdaroSF/bjZ9f3vbYozvRDH3abiFN43idN1oc="]).then(o=>{const d=document.createElement('div');d.style.color='#0f0';d.textContent=o.msg;document.body.append(d)}).catch(()=>{});
+</script>
